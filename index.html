@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOUR_BUSINESS_NAME — Feedback</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <header class="site-header">
+      <h1>YOUR_BUSINESS_NAME</h1>
+      <p>We'd love to hear what you think. Takes less than a minute.</p>
+    </header>
+
+    <main>
+
+      <form id="feedback-form" novalidate>
+
+        <!-- Optional identity -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customer-name">Your name <span class="optional">(optional)</span></label>
+            <input type="text" id="customer-name" name="customer_name" placeholder="Jane Smith" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="customer-email">Your email <span class="optional">(optional)</span></label>
+            <input type="email" id="customer-email" name="customer_email" placeholder="jane@example.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <!-- Overall satisfaction -->
+        <div class="form-group">
+          <label>How satisfied are you overall? <span class="required-mark">*</span></label>
+          <div class="star-group" id="overall-stars" data-field="overall_rating">
+            <input type="radio" name="overall_rating" id="overall-5" value="5" /><label for="overall-5" title="5 stars">★</label>
+            <input type="radio" name="overall_rating" id="overall-4" value="4" /><label for="overall-4" title="4 stars">★</label>
+            <input type="radio" name="overall_rating" id="overall-3" value="3" /><label for="overall-3" title="3 stars">★</label>
+            <input type="radio" name="overall_rating" id="overall-2" value="2" /><label for="overall-2" title="2 stars">★</label>
+            <input type="radio" name="overall_rating" id="overall-1" value="1" /><label for="overall-1" title="1 star">★</label>
+          </div>
+          <span class="field-error" id="overall-error">Please select a rating.</span>
+        </div>
+
+        <!-- Quality -->
+        <div class="form-group">
+          <label>How was the quality? <span class="required-mark">*</span></label>
+          <div class="star-group" id="quality-stars" data-field="quality_rating">
+            <input type="radio" name="quality_rating" id="quality-5" value="5" /><label for="quality-5" title="5 stars">★</label>
+            <input type="radio" name="quality_rating" id="quality-4" value="4" /><label for="quality-4" title="4 stars">★</label>
+            <input type="radio" name="quality_rating" id="quality-3" value="3" /><label for="quality-3" title="3 stars">★</label>
+            <input type="radio" name="quality_rating" id="quality-2" value="2" /><label for="quality-2" title="2 stars">★</label>
+            <input type="radio" name="quality_rating" id="quality-1" value="1" /><label for="quality-1" title="1 star">★</label>
+          </div>
+          <span class="field-error" id="quality-error">Please select a rating.</span>
+        </div>
+
+        <!-- Recommend -->
+        <div class="form-group">
+          <label>Would you recommend us to someone? <span class="required-mark">*</span></label>
+          <div class="toggle-group">
+            <button type="button" class="toggle-btn" id="recommend-yes" data-value="Yes">Yes</button>
+            <button type="button" class="toggle-btn" id="recommend-no" data-value="No">No</button>
+          </div>
+          <input type="hidden" id="recommend-value" />
+          <span class="field-error" id="recommend-error">Please select an option.</span>
+        </div>
+
+        <!-- Comments -->
+        <div class="form-group">
+          <label for="comments">Any additional comments? <span class="optional">(optional)</span></label>
+          <textarea id="comments" name="comments" rows="4" placeholder="Tell us more about your experience..."></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-footer">
+          <button type="submit" id="submit-btn">Send Feedback</button>
+          <div class="form-status" id="form-status" hidden></div>
+        </div>
+
+      </form>
+
+      <!-- Thank-you state (shown after successful submit) -->
+      <div class="thank-you" id="thank-you" hidden>
+        <div class="thank-you-icon">✓</div>
+        <h2>Thank you!</h2>
+        <p>Your feedback has been received. We really appreciate you taking the time.</p>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!--
+  ═══════════════════════════════════════════════════════
+  EmailJS SETUP — complete these steps before going live:
+
+  1. Sign up at https://www.emailjs.com (free account)
+  2. Add an Email Service → connect your Gmail → note the Service ID
+  3. Create an Email Template using these variables:
+       {{from_name}}       customer name or "Anonymous"
+       {{from_email}}      customer email or "Not provided"
+       {{overall_rating}}  e.g. "4 / 5 stars"
+       {{quality_rating}}  e.g. "5 / 5 stars"
+       {{recommend}}       "Yes" or "No"
+       {{comments}}        free-text comments
+       {{submitted_at}}    submission timestamp
+     Set the "To email" field in the template to your Gmail address.
+     Note the Template ID.
+  4. Go to Account → API Keys and copy your Public Key
+  5. Replace the three placeholders in app.js:
+       YOUR_PUBLIC_KEY
+       YOUR_SERVICE_ID
+       YOUR_TEMPLATE_ID
+  ═══════════════════════════════════════════════════════
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
